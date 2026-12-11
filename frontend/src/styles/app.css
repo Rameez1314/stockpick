@@ -142,3 +142,12 @@ tbody tr:hover { background: #f8fafc; }
   .demo-note { display: none; }
   .content { padding: 1rem; }
 }
+
+/* Job order material lines */
+.subheading { font-size: 1rem; margin: 1.25rem 0 0.5rem; }
+.line-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+.add-line { margin-top: 1rem; margin-bottom: 0; }
+h2 .badge { vertical-align: middle; margin-left: 0.4rem; }
+@media (max-width: 760px) {
+  .line-row { grid-template-columns: 1fr; }
+}

@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import materialRoutes from './routes/materials.js';
 import stockMovementRoutes from './routes/stockMovements.js';
+import jobOrderRoutes from './routes/jobOrders.js';
 
 const frontendDist = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'frontend', 'dist');
 
@@ -14,6 +15,7 @@ export function createApp(db) {
   app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
   app.use('/api/materials', materialRoutes(db));
   app.use('/api/stock-movements', stockMovementRoutes(db));
+  app.use('/api/job-orders', jobOrderRoutes(db));
 
   app.use('/api', (req, res) => res.status(404).json({ error: 'API endpoint not found.' }));
 
