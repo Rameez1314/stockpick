@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import MaterialsPage from './pages/MaterialsPage.jsx';
 import StockMovementsPage from './pages/StockMovementsPage.jsx';
 import JobOrdersPage from './pages/JobOrdersPage.jsx';
+import PickingPage from './pages/PickingPage.jsx';
 
 // Simple hash-based navigation (#materials, #stock, ...) keeps the app
 // free of a routing library while still supporting browser back/forward.
@@ -9,6 +10,7 @@ const PAGES = [
   { id: 'materials', label: 'Materials', component: MaterialsPage },
   { id: 'stock', label: 'Stock Movements', component: StockMovementsPage },
   { id: 'jobs', label: 'Job Orders', component: JobOrdersPage },
+  { id: 'picking', label: 'Material Picking', component: PickingPage },
 ];
 
 function currentPageId() {
