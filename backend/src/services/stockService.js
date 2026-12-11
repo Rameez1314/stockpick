@@ -45,7 +45,12 @@ export function recordMovement(db, input = {}) {
   return db.prepare(`${SELECT_MOVEMENT} WHERE sm.id = ?`).get(id);
 }
 
-export function listMovements(db, { material_id: materialId, type, limit } = {}) {
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+// Optional filters: material_id, type, from / to (YYYY-MM-DD, inclusive, UTC dates).
+export function listMovements(db, {
+  material_id: materialId, type, from, to, limit,
+} = {}) {
   const where = [];
   const params = [];
   if (materialId) { where.push('sm.material_id = ?'); params.push(toId(materialId)); }
@@ -54,6 +59,12 @@ export function listMovements(db, { material_id: materialId, type, limit } = {})
     if (!MOVEMENT_TYPES.includes(movementType)) throw badRequest('Unknown movement type.');
     where.push('sm.movement_type = ?');
     params.push(movementType);
+  }
+  for (const [value, operator, label] of [[from, '>=', 'From date'], [to, '<=', 'To date']]) {
+    if (!value) continue;
+    if (!DATE_PATTERN.test(value)) throw badRequest(`${label} must be in YYYY-MM-DD format.`);
+    where.push(`date(sm.created_at) ${operator} ?`);
+    params.push(value);
   }
   const max = Math.min(Math.max(toId(limit) || 500, 1), 500);
   const sql = `${SELECT_MOVEMENT} ${where.length ? `WHERE ${where.join(' AND ')}` : ''}

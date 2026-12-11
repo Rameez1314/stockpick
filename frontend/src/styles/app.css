@@ -156,3 +156,11 @@ h2 .badge { vertical-align: middle; margin-left: 0.4rem; }
 .pick-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .pick-controls input[type='number'] { width: 5.5rem; }
 label.checkbox { flex-direction: row; align-items: center; gap: 0.35rem; font-weight: 400; white-space: nowrap; }
+
+/* Dashboard and reports */
+.status-row { display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.status-count { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; }
+.tabs { display: flex; gap: 0.25rem; flex-wrap: wrap; margin-bottom: -1px; }
+.tab { border-radius: 6px 6px 0 0; border-bottom-color: var(--border); background: #eef1f4; }
+.tab-active { background: var(--surface); border-bottom-color: var(--surface); font-weight: 600; }
+.tabs + .card { border-top-left-radius: 0; }
